@@ -825,6 +825,17 @@ var APPLY_URL = "https://lin.ee/volcVf7";
 (function(){
   document.querySelectorAll('a.apply').forEach(function(a){ a.href = APPLY_URL; });
 
+  // 公式LINEから開いたとき（アドレスの最後が ?from=line）は、「クリスマス」入力ずみのトークを開く
+  if(/[?&]from=line(&|$)/.test(location.search)){
+    document.querySelectorAll('a.apply').forEach(function(a){
+      a.href = "https://line.me/R/oaMessage/%40902vwhzm/?" + encodeURIComponent("クリスマス");
+      var s = a.querySelector('small');
+      if(s) s.textContent = "（ボタンを押して、そのまま送信してください♪）";
+    });
+    var n = document.querySelector('.note');
+    if(n) n.textContent = "押すと公式LINEのトークがひらきます。「クリスマス」が入っているので、そのまま送信してください。";
+  }
+
   var items = document.querySelectorAll('.fade');
   if(!('IntersectionObserver' in window)){
     items.forEach(function(el){ el.classList.add('on'); });
